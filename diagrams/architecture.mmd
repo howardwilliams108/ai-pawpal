@@ -1,0 +1,17 @@
+
+flowchart TD
+    A[Pet Owner] --> B[Streamlit Application]
+    B --> C[Existing PawPal+ Scheduler]
+    C --> D[Selected and Skipped Tasks]
+
+    D --> E[AI Planning Assistant]
+    F[(Pet Care Documents)] --> G[Document Retriever]
+    G --> E
+
+    E --> H[Safety Guardrails]
+    H --> I[Explainable Care Plan]
+    I --> J[Owner Review and Approval]
+
+    K[Automated Tests] -.-> C
+    K -.-> G
+    K -.-> H
