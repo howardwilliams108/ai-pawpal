@@ -1,6 +1,8 @@
 import streamlit as st
 from datetime import date
 from pawpal_system import Owner, Pet, Task, Scheduler
+from ai_assistant import AIPlanningAssistant
+from gemini_client import GeminiClient
 
 
 st.set_page_config(page_title="PawPal+", page_icon="🐾", layout="centered")
@@ -241,10 +243,97 @@ if st.button("Generate schedule"):
     else:
         st.info("No tasks scheduled yet.")
 
-"""Suggested approach:
-1. Design your UML (draft).
-2. Create class stubs (no logic).
-3. Implement scheduling behavior.
-4. Connect your scheduler here and display results.
-"""
+st.divider()
+
+st.subheader("AI Planning Assistant")   
+
+st.caption("Use the AI Planning Assistant to generate a pet care "
+           "schedule based on your preferences and constraints.")
+
+plan_date = st.date_input("Plan date", value=date.today())
+
+available_min = st.number_input(
+    "Available time (minutes)", min_value=1, max_value=1440, value=80)
+
+query = st.text_area(
+    "Ask PawPal+ AI",
+    value= "How can I improve my pet care schedule?"
+)
+
+
+if st.button("Generate AI Care Plan"):
+
+    if selected_pet is None:
+        st.warning("Please add and select a pet first.")
+
+    else:
+        selected_tasks, skipped_tasks = (
+            st.session_state.scheduler.generate_daily_plan(
+                st.session_state.owner,
+                plan_date,
+                int(available_min)
+            )
+        )
+
+        st.subheader("Selected Tasks")
+
+        for pet, task, reason in selected_tasks:
+            st.write(
+                f"{pet.name}: {task.time} - "
+                f"{task.description} "
+                f"({task.duration} minutes)"
+            )
+            st.caption(reason)
+
+        if not selected_tasks:
+            st.info("No tasks selected for this date.")
+
+        st.subheader("Skipped Tasks")
+
+        for pet, task, reason in skipped_tasks:
+            st.write(f"{pet.name}: {task.description}")
+            st.warning(reason)
+
+        if not skipped_tasks:
+            st.info("No tasks were skipped.")
+        
+        
+        st.divider()
+        st.subheader("AI Recommendations")
+
+        try:
+            client = GeminiClient()
+
+            assistant = AIPlanningAssistant(
+                llm_client=client.generate
+            )
+
+            schedule = assistant.format_schedule(
+                selected_tasks,
+                skipped_tasks,
+                int(available_min)
+            )
+
+            with st.spinner("Generating AI recommendations..."):
+                response, sources = assistant.generate_recommendation(
+                    query,
+                    selected_pet.species,
+                    schedule
+                )
+
+            st.markdown(response)
+
+            if sources:
+                st.write("Retrieved Sources:")
+
+                for source in sources:
+                    st.write(f"- {source}")
+
+            st.info(
+                "Recommendations are for owner review. "
+                "No tasks are automatically modified."
+            )
+
+        except Exception:
+            st.error("Unable to run the AI assistant.")
 
