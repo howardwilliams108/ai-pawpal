@@ -22,16 +22,13 @@ if (
 # I also asked it to check if the schedulerhas the mark_task_complete method and if not, reinitialize it. It provided the code above for that as well.  
 
 
-st.title("🐾 PawPal+")
+st.title("🐾 PawPal+ AI")
 
 st.markdown(
     """
-Welcome to the PawPal+ starter app.
-
-This file is intentionally thin. It gives you a working Streamlit app so you can start quickly,
-but **it does not implement the project logic**. Your job is to design the system and build it.
-
-Use this app as your interactive demo once your backend classes/functions exist.
+PawPal+ AI helps pet owners organize daily care tasks,
+manage scheduling conflicts, and receive explainable
+AI recommendations using retrieved pet care guidelines.
 """
 )
 

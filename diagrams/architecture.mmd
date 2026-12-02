@@ -1,17 +1,31 @@
 
 flowchart TD
     A[Pet Owner] --> B[Streamlit Application]
-    B --> C[Existing PawPal+ Scheduler]
+    B --> C[PawPal+ Scheduler]
     C --> D[Selected and Skipped Tasks]
+    D --> E[Schedule Formatting]
 
-    D --> E[AI Planning Assistant]
-    F[(Pet Care Documents)] --> G[Document Retriever]
-    G --> E
+    B --> F[AI Planning Assistant]
+    E --> F
 
-    E --> H[Safety Guardrails]
-    H --> I[Explainable Care Plan]
-    I --> J[Owner Review and Approval]
+    F --> G{Input Validation}
+    G -->|Rejected| H[Safety Message]
+    G -->|Accepted| I[Document Retriever]
 
-    K[Automated Tests] -.-> C
-    K -.-> G
-    K -.-> H
+    J[(Pet Care Knowledge Base)] --> I
+    I --> K[Context and Prompt Construction]
+
+    K --> L[Gemini Client]
+    L --> M[Gemini API]
+
+    M --> N[Output Validation and Error Handling]
+    N --> O[Recommendations and Retrieved Sources]
+
+    O --> P[Streamlit Display]
+    H --> P
+    P --> Q[Owner Review]
+
+    R[Unit Tests and Evaluation Harness] -.-> C
+    R -.-> I
+    R -.-> G
+

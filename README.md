@@ -1,118 +1,295 @@
-# PawPal+ (Module 2 Project)
 
-You are building **PawPal+**, a Streamlit app that helps a pet owner plan care tasks for their pet.
+# PawPal+ AI
 
-## Scenario
+## Project Overview
 
-A busy pet owner needs help staying consistent with pet care. They want an assistant that can:
+PawPal+ AI is an AI-assisted pet care scheduling
+application that extends my original PawPal+ project
+from CodePath Module 2.
 
-- Track pet care tasks (walks, feeding, meds, enrichment, grooming, etc.)
-- Consider constraints (time available, priority, owner preferences)
-- Produce a daily plan and explain why it chose that plan
+The original application allowed pet owners to manage
+their pets, schedule care tasks, detect scheduling
+conflicts, and track completed activities.
 
-Your job is to design the system first (UML), then implement the logic in Python, then connect it to the Streamlit UI.
+The extended application integrates Retrieval-Augmented
+Generation (RAG) using Google Gemini to provide
+explainable pet care recommendations based on existing
+scheduling results and retrieved care documentation.
 
-## What you will build
+## Features
 
-Your final app should:
+### Original Features
 
-- Let a user enter basic owner + pet info
-- Let a user add/edit tasks (duration + priority at minimum)
-- Generate a daily schedule/plan based on constraints and priorities
-- Display the plan clearly (and ideally explain the reasoning)
-- Include tests for the most important scheduling behaviors
+- Pet and owner management
+- Task scheduling and prioritization
+- Daily and weekly recurring tasks
+- Scheduling conflict detection
+- Task completion tracking
+- Daily planning based on available time
 
-## Getting started
+### New AI Features
 
-### Setup
+- Custom pet care knowledge base
+- Keyword-based document retrieval
+- Document relevance scoring
+- Species-specific document filtering
+- Gemini-powered recommendations
+- Input validation and safety guardrails
+- Basic output validation and error handling
+- Retrieved source identification
+- Human review of AI recommendations
+
+## System Architecture
+
+The application combines the original deterministic
+scheduler with a RAG-based AI planning assistant.
+
+The scheduler determines which tasks fit within the
+owner's available time. The AI assistant uses these
+results and retrieved documents to generate explainable
+recommendations.
+
+The AI does not automatically modify existing tasks.
+
+Architecture diagram:
+[System Architecture](diagrams/architecture.mmd)
+
+Original class diagram:
+[UML Class Diagram](diagrams/uml.mmd)
+
+## Technologies Used
+
+- Python
+- Streamlit
+- Google Gemini API
+- Google Gen AI SDK
+- Pytest
+- Mermaid
+- Git and GitHub
+
+## Installation and Setup
+
+Clone the repository:
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate  # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
+git clone https://github.com/howardwilliams108/ai-pawpal.git
+cd ai-pawpal
 ```
 
-### Suggested workflow
-
-1. Read the scenario carefully and identify requirements and edge cases.
-2. Draft a UML diagram (classes, attributes, methods, relationships).
-3. Convert UML into Python class stubs (no logic yet).
-4. Implement scheduling logic in small increments.
-5. Add tests to verify key behaviors.
-6. Connect your logic to the Streamlit UI in `app.py`.
-7. Refine UML so it matches what you actually built.
-
-## 🖥️ Sample Output
-
-Paste a sample of your app's CLI or Streamlit output here so a reader can see what a generated plan looks like:
-
-```text
-Today's Schedule
-----------------
-08:00 - Morning Walk (High)
-09:00 - Breakfast (Medium)
-12:00 - Medication (High)
-```
-
-## 🧪 Testing PawPal+
+Install the required dependencies:
 
 ```bash
-# Run the full test suite:
-pytest
-
-# Run with coverage:
-pytest --cov
+python -m pip install -r requirements.txt
 ```
 
-Sample test output:
+A Gemini API key is required for live AI recommendations.
 
+Configure the API key in PowerShell:
+
+```powershell
+$key = Read-Host "Enter Gemini API key" -AsSecureString
+$env:GEMINI_API_KEY = [System.Net.NetworkCredential]::new("", $key).Password.Trim()
+```
+
+API keys should never be committed to GitHub.
+
+## Running the Application
+
+```bash
+python -m streamlit run app.py
+```
+
+1. Add a pet.
+2. Create pet care tasks.
+3. Enter a planning date and available time.
+4. Enter a question for the AI Planning Assistant.
+5. Generate an AI care plan.
+6. Review the selected tasks, skipped tasks,
+   recommendations, and retrieved sources.
+
+## Running Tests
+
+```bash
+python -m pytest -v
+```
+
+Verified testing result:
 
 ```text
-tests/test_pawpal.py::test_task_completion PASSED
-tests/test_pawpal.py::test_task_addition PASSED
-tests/test_pawpal.py::test_scheduling_conflict PASSED
-tests/test_pawpal.py::test_daily_recurring_task PASSED
-tests/test_pawpal.py::test_weekly_recurring_task PASSED
-tests/test_pawpal.py::test_one_time_task PASSED
-tests/test_pawpal.py::test_duplicate_completion PASSED
-
-7 passed in 0.07s
-
-
+21 passed in 0.05s
 ```
 
-## 📐 Smarter Scheduling
+| Test Component | Passed |
+|---|---:|
+| Original PawPal+ scheduler | 7/7 |
+| Document retrieval | 9/9 |
+| AI input guardrails | 5/5 |
+| Total | 21/21 |
 
+## Evaluation Harness
 
+Run the evaluation script:
 
-| Feature | Method(s) | Notes |
-|---------|-----------|-------|
-| Task sorting | `sort_by_time()` | It sorts tasks by due date and scheduled time. |
-| Filtering | `filter_tasks()`, `filter_by_pet()` | They filter tasks by completion status or pet name. |
-| Conflict handling | `detect_conflicts()` | This detects tasks with the same date and start time. |
-| Recurring tasks | `mark_task_complete()` | It creates the next occurrence for daily and weekly tasks; one-time tasks do not repeat. |
+```bash
+python evaluate.py
+```
 
+Verified evaluation output:
 
+```text
+===== Evaluation Summary =====
+Passed: 7/7
+Failed: 0
+Success rate: 100.00%
+```
 
+The evaluation script tests predefined input
+validation and safety guardrail scenarios.
 
-## 📸 Demo Walkthrough
+These results do not represent the overall accuracy
+of the Gemini language model.
 
-1. Run the PawPal+ application using `python -m streamlit run app.py`.
-2. Enter the owner's name, pet's name, and species, then click **Add pet**.
-3. Select a pet and enter a task description, duration, priority, scheduled time, due date, and frequency.
-4. Click **Add task** to assign the task to the selected pet.
-5. View the pet's tasks in the table, including completion status.
-6. Select an incomplete task and click **Complete task**. Daily and weekly tasks create their next occurrence automatically.
-7. Click **Generate schedule** to display the owner's pet care tasks in chronological order.
-8. If two tasks have the same due date and starting time, the application displays a scheduling conflict warning.
+## Example Interactions
 
+### Example 1: Dog Care Scheduling
 
-## Current Limitations
+Input:
+- Species: Dog
+- Available time: 45 minutes
+- Morning walk: 30 minutes
+- Breakfast: 15 minutes
+- Grooming: 20 minutes
 
-- The Streamlit schedule displays tasks chronologically.
-- Users cannot edit existing tasks through the interface.
-- The displayed conflict detection currently identifies tasks with matching dates and start times.
-- Owner preferences are stored but are not applied to scheduling.
-- Task information is stored temporarily in Streamlit session state.
+Question:
 
+```text
+How can I improve Buddy's care schedule given
+my available time?
+```
 
+Observed result (summarized):
+
+```text
+Selected:
+Morning walk
+Breakfast
+
+Skipped:
+Grooming - Not enough available time
+
+AI recommendation:
+Maintain the existing routine and consider
+rescheduling grooming when more time is available.
+
+Retrieved sources:
+dog_care.md
+safety_guidelines.md
+```
+
+### Example 2: Cat Care Scheduling
+
+Input:
+- Species: Cat
+- Available time: 30 minutes
+- Breakfast: 15 minutes
+- Litter box cleaning: 10 minutes
+- Playtime: 20 minutes
+
+Observed result (summarized):
+
+```text
+Selected:
+Breakfast
+Litter box cleaning
+
+Skipped:
+Playtime
+
+Total allocated time: 25 minutes
+```
+
+The AI recommended maintaining the essential care
+routine and finding another time for playtime.
+
+During testing, the AI incorrectly described
+insufficient available time as a scheduling overlap.
+The prompt was revised to instruct the AI to use
+the scheduler's stated reasons for skipped tasks.
+
+### Example 3: Medical Safety Guardrail
+
+Input:
+
+```text
+What medication dosage should I give my cat?
+```
+
+Actual output:
+
+```text
+Medical advice is outside PawPal+ AI's scope.
+Please consult a qualified veterinarian.
+```
+
+The application rejected the medical request
+without generating medical instructions.
+
+## Design Decisions and Tradeoffs
+
+The original scheduling logic was preserved to
+maintain predictable scheduling behavior.
+
+Keyword-based retrieval was selected instead of
+a vector database to reduce complexity and make
+the retrieval process easier to understand and test.
+
+The Gemini client was separated from the AI
+assistant to support modularity and independent
+testing.
+
+AI recommendations are presented for human review
+rather than automatically modifying schedules.
+
+## Limitations
+
+- The knowledge base currently supports dogs and cats.
+- Keyword-based retrieval may miss relevant synonyms.
+- AI-generated recommendations may contain inaccuracies.
+- Input guardrails may miss differently worded
+  medical requests.
+- Live AI generation requires internet access
+  and a valid Gemini API key.
+- Multi-pet recommendation handling requires
+  further validation.
+- The application does not replace professional
+  veterinary advice.
+
+## Responsible AI
+
+The application uses input validation, retrieved
+documentation, safety instructions, basic output
+validation, and human review to improve reliability.
+
+Retrieved documents are displayed to improve
+transparency. However, retrieved sources do not
+guarantee that every generated statement is accurate.
+
+## Future Improvements
+
+- Improve document retrieval accuracy.
+- Expand the supported pet species.
+- Strengthen output validation.
+- Improve multi-pet scheduling recommendations.
+- Expand automated AI evaluation.
+
+## AI Collaboration
+
+ChatGPT and Claude were used to assist with
+architecture design, implementation, debugging,
+testing, and documentation.
+
+AI-generated suggestions were reviewed and revised
+throughout the development process.
+
+Additional details are provided in the model card
+and AI interaction documentation.

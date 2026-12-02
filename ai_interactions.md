@@ -1,40 +1,94 @@
-# AI Interactions Log
 
-> **Stretch features only.** Only fill in the sections that apply to stretch features you attempted. If you did not attempt a stretch feature, leave its section blank or delete it. This file is not required for the core project.
+# Module 4 - Applied AI System (Week 8)
 
----
+## AI Tools Used
 
-## Agent Workflow (SF7)
+- ChatGPT
+- Claude
 
-> Document your experience using an AI agent (e.g., Cursor Agent, Claude, Copilot) to make multi-step changes autonomously.
+## 1. Architecture and Design
 
-**What task did you give the agent?**
+I used ChatGPT to help design an architecture that
+integrates RAG into my original PawPal+ application.
 
-<!-- Describe the goal you asked the agent to accomplish -->
+I accepted the suggestion to preserve the existing
+scheduler and separate document retrieval, AI generation,
+and the Gemini client into different components.
 
-**What did the agent do?**
+This improved modularity and maintainability.
 
-<!-- List the steps the agent took (files edited, commands run, etc.) -->
+## 2. Implementation
 
-**What did you have to verify or fix manually?**
+AI assisted me with implementing:
 
-<!-- Describe anything the agent got wrong or that required human review -->
+- Document retrieval and relevance scoring.
+- Species-specific document filtering.
+- Input validation and safety guardrails.
+- Prompt construction.
+- Gemini API integration.
+- Streamlit integration.
 
----
+I reviewed the generated code and made adjustments
+to maintain consistency with my original project.
 
-## Prompt Comparison (SF11)
+I also used Claude to correct indentation and
+minor Python implementation issues.
 
-> Compare two different prompts (or two different models) on the same task.
+## 3. Debugging
 
-| | Option A | Option B |
-|-|----------|----------|
-| **Model / tool used** | | |
-| **Prompt** | | |
-| **Response summary** | | |
-| **What was useful** | | |
-| **Problems noticed** | | |
-| **Decision** | | |
+During Gemini integration, I encountered an invalid
+API key error.
 
-**Which approach did you use in your final implementation and why?**
+AI helped me identify the error through exception
+handling and configure a valid API key using
+environment variables.
 
-<!-- Your conclusion -->
+I also resolved a GitHub authentication issue when
+transferring development from my desktop to my laptop.
+
+## 4. Accepted and Revised AI Suggestions
+
+### Accepted
+
+- Preserve the original deterministic scheduler.
+- Use keyword-based document retrieval.
+- Separate the Gemini client from the AI assistant.
+- Use environment variables for API credentials.
+- Present recommendations for owner review.
+
+### Revised
+
+- Simplified the original AI-generated prompt to
+  avoid unnecessary instructions.
+- Revised the prompt after Gemini incorrectly
+  described insufficient available time as a
+  scheduling overlap.
+- Limited additional unit tests to avoid unnecessary
+  complexity while maintaining reliability evidence.
+
+## 5. Testing and Verification
+
+I verified the application using automated tests,
+an evaluation script, and Streamlit demonstrations.
+
+Results:
+
+- Unit tests: 21/21 passed.
+- Guardrail evaluation: 7/7 passed.
+- Three end-to-end scenarios performed.
+
+The tests demonstrated the expected behavior of
+the scheduler, document retrieval, and input
+guardrails. They do not guarantee the accuracy
+of every AI-generated recommendation.
+
+## 6. Reflection
+
+AI helped me develop, debug, and evaluate the
+application. However, I learned that AI-generated
+suggestions must be reviewed and tested rather
+than automatically accepted.
+
+Preserving deterministic scheduling logic and
+using AI for explainable recommendations helped
+maintain predictable application behavior.
