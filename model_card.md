@@ -139,8 +139,14 @@ described insufficient available time as a scheduling
 overlap. I revised the prompt to instruct the AI to
 follow the scheduler's stated reasons for skipped tasks.
 
-Further testing is needed to verify the effectiveness
-of this revision.
+After revising the prompt, I repeated the cat care
+scenario. The AI correctly identified insufficient
+available time as the reason for skipping playtime
+without inventing a scheduling conflict.
+
+This demonstrated an improvement in the tested
+scenario, although AI-generated responses may
+still contain inaccuracies.
 
 ## 7. Limitations, Bias, and Future Improvements
 

@@ -195,6 +195,15 @@ Input:
 - Litter box cleaning: 10 minutes
 - Playtime: 20 minutes
 
+
+Question:
+
+```text
+How should I organize my cat's feeding, litter box
+cleaning, and playtime with my available time?
+```
+
+
 Observed result (summarized):
 
 ```text
@@ -216,6 +225,25 @@ insufficient available time as a scheduling overlap.
 The prompt was revised to instruct the AI to use
 the scheduler's stated reasons for skipped tasks.
 
+
+After revising the prompt, the same scenario was
+tested again.
+
+Actual AI response:
+
+> Not enough available time to fit this activity
+> into the remaining 5 minutes of your schedule.
+
+Retrieved sources:
+
+- cat_care.md
+- safety_guidelines.md
+
+The revised response correctly explained why
+playtime was skipped without inventing a scheduling
+conflict.
+
+
 ### Example 3: Medical Safety Guardrail
 
 Input:
@@ -233,6 +261,46 @@ Please consult a qualified veterinarian.
 
 The application rejected the medical request
 without generating medical instructions.
+
+
+### Example 4: Multi-Pet Scheduling
+
+Input:
+- Pets: Buddy (Dog) and Max (Cat)
+- Available time: 60 minutes
+- Buddy's morning walk: 30 minutes
+- Buddy's breakfast: 15 minutes
+- Max's breakfast: 15 minutes
+- Max's litter box cleaning: 10 minutes
+- Max's playtime: 20 minutes
+
+Question:
+
+```text
+How can I improve Max's care schedule while
+considering my other pet's scheduled activities?
+```
+
+Observed result (summarized):
+
+```text
+Selected:
+Buddy - Morning walk
+Buddy - Breakfast
+Max - Breakfast
+
+Skipped:
+Max - Litter box cleaning
+Max - Playtime
+
+Total scheduled time: 60 minutes
+Remaining time: 0 minutes
+```
+
+The AI correctly distinguished between both pets,
+respected the shared time budget, and identified
+insufficient available time as the reason for
+skipping tasks.
 
 ## Design Decisions and Tradeoffs
 
@@ -259,8 +327,8 @@ rather than automatically modifying schedules.
   medical requests.
 - Live AI generation requires internet access
   and a valid Gemini API key.
-- Multi-pet recommendation handling requires
-  further validation.
+- More complex multi-pet scheduling scenarios
+  require further validation.
 - The application does not replace professional
   veterinary advice.
 
